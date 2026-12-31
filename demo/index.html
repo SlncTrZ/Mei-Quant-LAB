@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mei-Quant-LAB — Synthetic reporting demo</title>
+<style>
+:root{color-scheme:dark;--bg:#101724;--panel:#182435;--line:#34445a;--text:#f0f5fb;--muted:#b7c8db;--accent:#74e1cd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}
+main{max-width:1060px;padding:32px 20px;margin:auto}
+header{border-bottom:1px solid var(--line);padding-bottom:20px}h1{margin:8px 0;font-size:clamp(28px,5vw,42px);letter-spacing:-.04em}p{color:var(--muted);margin:8px 0}
+.badge{background:#273b43;color:var(--accent);padding:4px 10px;border-radius:6px;font-weight:bold;font-size:12px;letter-spacing:.09em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:24px 0}
+article,section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+article span,article small{display:block;color:var(--muted)}article strong{font-size:26px;color:var(--accent);font-variant-numeric:tabular-nums;display:block;margin:5px 0}
+section{margin:18px 0}h2{margin:0 0 10px;font-size:20px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:10px;text-align:right;border-bottom:1px solid var(--line)}th:first-child{text-align:left}thead{color:var(--muted)}tfoot{font-weight:bold}footer{color:var(--muted);font-size:13px}
+</style></head><body><main>
+<header><span class="badge">SYNTHETIC · OFFLINE DEMO</span><h1>Mei-Quant-LAB</h1>
+<p>Reporting module • Jan–Mar 2024 • USD • fictitious closed positions only</p>
+<p>This is a deterministic software example, not backtest results, investment advice, or live performance.</p></header>
+<div class="grid"><article><span>Net R</span><strong>1.25 R</strong><small>Closed outcomes</small></article><article><span>Net P&amp;L</span><strong>162.50 USD</strong><small>After explicit costs</small></article><article><span>Profit factor</span><strong>3.17</strong><small>Cash P&amp;L basis</small></article><article><span>Profit factor (R)</span><strong>2.00</strong><small>Risk-normalized basis</small></article><article><span>Closed drawdown</span><strong>1.00 R</strong><small>Not equity %</small></article><article><span>Win rate</span><strong>50.00%</strong><small>All closes</small></article></div>
+<section><h2>Monthly economics</h2><p>UTC exit month for closes; entry month for opens. Empty months remain visible.</p>
+<div class="scroll"><table><thead><tr><th>UTC month</th><th>Opened</th><th>Closed</th><th>Net R</th><th>Net USD</th><th>Cost USD</th><th>Cash PF</th></tr></thead><tbody><tr><th>2024-01</th><td>2</td><td>2</td><td>1.00</td><td>150.00</td><td>7.00</td><td>4.00</td></tr><tr><th>2024-02</th><td>0</td><td>0</td><td>0.00</td><td>0.00</td><td>0.00</td><td>—</td></tr><tr><th>2024-03</th><td>2</td><td>2</td><td>0.25</td><td>12.50</td><td>3.00</td><td>1.50</td></tr></tbody>
+<tfoot><tr><th>Total</th><td>4</td><td>4</td><td>1.25</td><td>162.50</td><td>10.00</td><td>3.17</td></tr></tfoot></table></div></section>
+<section><h2>BUY / SELL</h2><div class="scroll"><table><thead><tr><th>Side</th><th>Closes</th><th>Net R</th><th>Net USD</th></tr></thead><tbody><tr><th>BUY</th><td>2</td><td>1.75</td><td>175.00</td></tr><tr><th>SELL</th><td>2</td><td>-0.50</td><td>-12.50</td></tr></tbody></table></div></section>
+<section><h2>Interpretation and limits</h2>
+<p>Gross P&amp;L: 172.50 USD · Explicit costs: 10.00 USD · Net P&amp;L: 162.50 USD. Net R per month: 0.42 R; expectancy: 0.31 R per close.</p>
+<p>Cash profit factor uses cash gains divided by absolute cash losses. Risk-normalized profit factor uses net R. Closed drawdown is a realized peak-to-trough change in cumulative R, not an equity percentage. Floating equity drawdown: unavailable (no observed equity series). Undefined metrics shown as —.</p>
+<p>Seeded permutation and IID trade bootstrap describe sensitivity to resampled realized R; they are not independent market replay or portfolio tail-risk estimates.</p></section>
+<footer>Generated from the public Python reporting module. No JavaScript, external assets, market feed, or real account data.</footer>
+</main></body></html>
